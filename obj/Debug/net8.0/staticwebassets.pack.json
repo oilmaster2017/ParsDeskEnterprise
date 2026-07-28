@@ -1,0 +1,29 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\ParsDeskEnterprise\\wwwroot\\css\\style.css",
+      "PackagePath": "staticwebassets\\css\\style.css"
+    },
+    {
+      "Id": "C:\\ParsDeskEnterprise\\wwwroot\\js\\script.js",
+      "PackagePath": "staticwebassets\\js\\script.js"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.ParsDeskEnterprise.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.ParsDeskEnterprise.props",
+      "PackagePath": "build\\ParsDeskEnterprise.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.ParsDeskEnterprise.props",
+      "PackagePath": "buildMultiTargeting\\ParsDeskEnterprise.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.ParsDeskEnterprise.props",
+      "PackagePath": "buildTransitive\\ParsDeskEnterprise.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

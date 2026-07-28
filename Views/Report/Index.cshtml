@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Ú¯Ø²Ø§Ø±Ø´Ø§Øª";
+}
+<h3 class="mb-4"><i class="fas fa-chart-bar"></i> Ú¯Ø²Ø§Ø±Ø´Ø§Øª Ùˆ Ø¢Ù…Ø§Ø±</h3>
+<div class="row">
+    <div class="col-xl-3 col-md-6 mb-4"><div class="card bg-primary text-white shadow"><div class="card-body"><h5>@ViewBag.TotalAssets</h5><p>Ú©Ù„ Ø¯Ø§Ø±Ø§ÛŒÛŒâ€ŒÙ‡Ø§</p></div></div></div>
+    <div class="col-xl-3 col-md-6 mb-4"><div class="card bg-success text-white shadow"><div class="card-body"><h5>@ViewBag.InUse</h5><p>Ø¯Ø± Ø­Ø§Ù„ Ø§Ø³ØªÙØ§Ø¯Ù‡</p></div></div></div>
+    <div class="col-xl-3 col-md-6 mb-4"><div class="card bg-info text-white shadow"><div class="card-body"><h5>@ViewBag.Available</h5><p>Ù…ÙˆØ¬ÙˆØ¯</p></div></div></div>
+    <div class="col-xl-3 col-md-6 mb-4"><div class="card bg-warning text-white shadow"><div class="card-body"><h5>@ViewBag.Repair</h5><p>Ø¯Ø± Ø­Ø§Ù„ ØªØ¹Ù…ÛŒØ±</p></div></div></div>
+</div>
+<div class="row">
+    <div class="col-md-6 mb-4"><div class="card shadow"><div class="card-header">Ø¢Ù…Ø§Ø± Ø¯Ø§Ø±Ø§ÛŒÛŒâ€ŒÙ‡Ø§</div><div class="card-body">
+        <div class="progress mb-3" style="height:25px"><div class="progress-bar bg-success" style="width:@(ViewBag.InUse*100/ViewBag.TotalAssets)%">Ø¯Ø± Ø­Ø§Ù„ Ø§Ø³ØªÙØ§Ø¯Ù‡ (@ViewBag.InUse)</div></div>
+        <div class="progress mb-3" style="height:25px"><div class="progress-bar bg-info" style="width:@(ViewBag.Available*100/ViewBag.TotalAssets)%">Ù…ÙˆØ¬ÙˆØ¯ (@ViewBag.Available)</div></div>
+        <div class="progress mb-3" style="height:25px"><div class="progress-bar bg-warning" style="width:@(ViewBag.Repair*100/ViewBag.TotalAssets)%">ØªØ¹Ù…ÛŒØ± (@ViewBag.Repair)</div></div>
+    </div></div></div>
+    <div class="col-md-6 mb-4"><div class="card shadow"><div class="card-header">Ø¢Ù…Ø§Ø± ØªÛŒÚ©Øªâ€ŒÙ‡Ø§</div><div class="card-body">
+        <p>Ú©Ù„ ØªÛŒÚ©Øªâ€ŒÙ‡Ø§: <strong>@ViewBag.TotalTickets</strong></p>
+        <p>Ø¨Ø§Ø²: <strong>@ViewBag.OpenTickets</strong></p>
+        <p>Ø¨Ø³ØªÙ‡ Ø´Ø¯Ù‡: <strong>@ViewBag.ClosedTickets</strong></p>
+    </div></div></div>
+</div>

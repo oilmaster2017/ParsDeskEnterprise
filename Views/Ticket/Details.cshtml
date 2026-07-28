@@ -1,0 +1,16 @@
+﻿@model Ticket
+@{ ViewData["Title"] = "Ø¬Ø²Ø¦ÛŒØ§Øª ØªÛŒÚ©Øª"; }
+<h3 class="mb-4"><i class="fas fa-ticket-alt"></i> @Model.TicketNumber</h3>
+<div class="row"><div class="col-md-8"><div class="card shadow"><div class="card-header"><h5>@Model.Subject</h5></div><div class="card-body">
+    <p>@Model.Description</p><hr>
+    <div class="row"><div class="col-md-6"><p><strong>Ø§ÙˆÙ„ÙˆÛŒØª:</strong> @if(Model.Priority=="Ø¨Ø­Ø±Ø§Ù†ÛŒ"){<span class="badge bg-danger">Ø¨Ø­Ø±Ø§Ù†ÛŒ</span>}else{<span class="badge bg-warning">@Model.Priority</span>}</p></div>
+    <div class="col-md-6"><p><strong>ÙˆØ¶Ø¹ÛŒØª:</strong> @Model.Status</p></div>
+    <div class="col-md-6"><p><strong>Ø¯Ø±Ø®ÙˆØ§Ø³Øªâ€ŒÚ©Ù†Ù†Ø¯Ù‡:</strong> @Model.Requester</p></div>
+    <div class="col-md-6"><p><strong>ØªØ§Ø±ÛŒØ® Ø«Ø¨Øª:</strong> @Model.CreatedAt.ToString("yyyy/MM/dd HH:mm")</p></div></div>
+</div></div></div>
+<div class="col-md-4"><div class="card shadow"><div class="card-header">ØªØºÛŒÛŒØ± ÙˆØ¶Ø¹ÛŒØª</div><div class="card-body">
+    <form method="post" action="/Ticket/ChangeStatus/@Model.Id">
+        <select name="status" class="form-select mb-3"><option>Ø¯Ø± Ø­Ø§Ù„ Ø¨Ø±Ø±Ø³ÛŒ</option><option>Ø¨Ø³ØªÙ‡ Ø´Ø¯Ù‡</option><option>Ø¨Ø§Ø²</option></select>
+        <button type="submit" class="btn btn-primary w-100">Ø¨Ø±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒ</button>
+    </form>
+</div></div></div></div>

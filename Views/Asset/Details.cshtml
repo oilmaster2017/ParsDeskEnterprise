@@ -1,0 +1,16 @@
+﻿@model Asset
+@{ ViewData["Title"] = "Ø¬Ø²Ø¦ÛŒØ§Øª Ø¯Ø§Ø±Ø§ÛŒÛŒ"; }
+<h3 class="mb-4"><i class="fas fa-info-circle"></i> Ø¬Ø²Ø¦ÛŒØ§Øª Ø¯Ø§Ø±Ø§ÛŒÛŒ</h3>
+<div class="card shadow"><div class="card-body">
+    <div class="row">
+        <div class="col-md-6"><table class="table table-bordered"><tr><th>Ø´Ù…Ø§Ø±Ù‡ Ø¯Ø§Ø±Ø§ÛŒÛŒ</th><td>@Model.AssetNumber</td></tr>
+        <tr><th>Ù†Ø§Ù…</th><td>@Model.Name</td></tr><tr><th>Ø¨Ø±Ù†Ø¯</th><td>@Model.Brand</td></tr>
+        <tr><th>Ù…Ø¯Ù„</th><td>@Model.Model</td></tr><tr><th>Ù¾Ø±Ø¯Ø§Ø²Ù†Ø¯Ù‡</th><td>@Model.CPU</td></tr></table></div>
+        <div class="col-md-6"><table class="table table-bordered"><tr><th>RAM</th><td>@Model.RAM</td></tr>
+        <tr><th>Ù‡Ø§Ø±Ø¯</th><td>@Model.Storage</td></tr><tr><th>ÙˆØ¶Ø¹ÛŒØª</th><td>@Model.Status</td></tr>
+        <tr><th>Ù…Ú©Ø§Ù†</th><td>@Model.Location</td></tr><tr><th>Ú©Ø§Ø±Ø¨Ø±</th><td>@Model.AssignedUser</td></tr>
+        <tr><th>Ø¯Ù¾Ø§Ø±ØªÙ…Ø§Ù†</th><td>@Model.Department</td></tr></table></div>
+    </div>
+    <a href="/Asset/Edit/@Model.Id" class="btn btn-warning"><i class="fas fa-edit"></i> ÙˆÛŒØ±Ø§ÛŒØ´</a>
+    <a href="/Asset" class="btn btn-secondary">Ø¨Ø§Ø²Ú¯Ø´Øª</a>
+</div></div>

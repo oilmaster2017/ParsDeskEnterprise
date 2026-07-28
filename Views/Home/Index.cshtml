@@ -1,0 +1,119 @@
+﻿@{
+    ViewData["Title"] = "Ø¯Ø§Ø´Ø¨ÙˆØ±Ø¯ Ù…Ø¯ÛŒØ±ÛŒØª";
+}
+<h3 class="mb-4"><i class="fas fa-tachometer-alt"></i> Ø¯Ø§Ø´Ø¨ÙˆØ±Ø¯ Ù…Ø¯ÛŒØ±ÛŒØª</h3>
+
+<div class="row">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-right-primary shadow h-100">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col me-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Ú©Ù„ Ø¯Ø§Ø±Ø§ÛŒÛŒâ€ŒÙ‡Ø§</div>
+                        <div class="h3 mb-0 font-weight-bold text-gray-800">@ViewBag.TotalAssets</div>
+                    </div>
+                    <div class="col-auto"><i class="fas fa-laptop fa-3x text-gray-300"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-right-success shadow h-100">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col me-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Ø¯Ø§Ø±Ø§ÛŒÛŒâ€ŒÙ‡Ø§ÛŒ ÙØ¹Ø§Ù„</div>
+                        <div class="h3 mb-0 font-weight-bold text-gray-800">@ViewBag.ActiveAssets</div>
+                    </div>
+                    <div class="col-auto"><i class="fas fa-check-circle fa-3x text-gray-300"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-right-warning shadow h-100">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col me-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">ØªÛŒÚ©Øªâ€ŒÙ‡Ø§ÛŒ Ø¨Ø§Ø²</div>
+                        <div class="h3 mb-0 font-weight-bold text-gray-800">@ViewBag.OpenTickets</div>
+                    </div>
+                    <div class="col-auto"><i class="fas fa-ticket-alt fa-3x text-gray-300"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-right-danger shadow h-100">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col me-2">
+                        <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">ØªÛŒÚ©Øªâ€ŒÙ‡Ø§ÛŒ Ø¨Ø­Ø±Ø§Ù†ÛŒ</div>
+                        <div class="h3 mb-0 font-weight-bold text-gray-800">@ViewBag.CriticalTickets</div>
+                    </div>
+                    <div class="col-auto"><i class="fas fa-exclamation-triangle fa-3x text-gray-300"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white"><i class="fas fa-ticket-alt"></i> Ø¢Ø®Ø±ÛŒÙ† ØªÛŒÚ©Øªâ€ŒÙ‡Ø§</div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead><tr><th>Ø´Ù…Ø§Ø±Ù‡</th><th>Ù…ÙˆØ¶ÙˆØ¹</th><th>Ø§ÙˆÙ„ÙˆÛŒØª</th><th>ÙˆØ¶Ø¹ÛŒØª</th></tr></thead>
+                        <tbody>
+                            @foreach (var t in ViewBag.RecentTickets)
+                            {
+                                <tr>
+                                    <td><a href="/Ticket/Details/@t.Id">@t.TicketNumber</a></td>
+                                    <td>@t.Subject</td>
+                                    <td>
+                                        @if (t.Priority == "Ø¨Ø­Ø±Ø§Ù†ÛŒ") { <span class="badge bg-danger">Ø¨Ø­Ø±Ø§Ù†ÛŒ</span> }
+                                        else if (t.Priority == "Ø²ÛŒØ§Ø¯") { <span class="badge bg-warning">Ø²ÛŒØ§Ø¯</span> }
+                                        else { <span class="badge bg-secondary">@t.Priority</span> }
+                                    </td>
+                                    <td>
+                                        @if (t.Status == "Ø¨Ø§Ø²") { <span class="badge bg-danger">Ø¨Ø§Ø²</span> }
+                                        else { <span class="badge bg-info">@t.Status</span> }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white"><i class="fas fa-laptop"></i> Ø¢Ø®Ø±ÛŒÙ† Ø¯Ø§Ø±Ø§ÛŒÛŒâ€ŒÙ‡Ø§</div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead><tr><th>Ø´Ù…Ø§Ø±Ù‡</th><th>Ù†Ø§Ù…</th><th>Ø¨Ø±Ù†Ø¯</th><th>ÙˆØ¶Ø¹ÛŒØª</th></tr></thead>
+                        <tbody>
+                            @foreach (var a in ViewBag.RecentAssets)
+                            {
+                                <tr>
+                                    <td>@a.AssetNumber</td>
+                                    <td>@a.Name</td>
+                                    <td>@a.Brand</td>
+                                    <td>
+                                        @if (a.Status == "Ø¯Ø± Ø­Ø§Ù„ Ø§Ø³ØªÙØ§Ø¯Ù‡") { <span class="badge bg-success">@a.Status</span> }
+                                        else if (a.Status == "Ù…ÙˆØ¬ÙˆØ¯") { <span class="badge bg-primary">@a.Status</span> }
+                                        else { <span class="badge bg-warning">@a.Status</span> }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

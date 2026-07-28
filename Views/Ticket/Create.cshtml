@@ -1,0 +1,12 @@
+﻿@model Ticket
+@{ ViewData["Title"] = "Ø§ÛŒØ¬Ø§Ø¯ ØªÛŒÚ©Øª"; }
+<h3 class="mb-4"><i class="fas fa-plus-circle"></i> ØªÛŒÚ©Øª Ø¬Ø¯ÛŒØ¯</h3>
+<div class="card shadow"><div class="card-body"><form method="post">
+    <div class="mb-3"><label class="form-label">Ù…ÙˆØ¶ÙˆØ¹</label><input name="Subject" class="form-control" required /></div>
+    <div class="mb-3"><label class="form-label">Ø´Ø±Ø­ Ù…Ø´Ú©Ù„</label><textarea name="Description" class="form-control" rows="5"></textarea></div>
+    <div class="row"><div class="col-md-6 mb-3"><label class="form-label">Ø§ÙˆÙ„ÙˆÛŒØª</label>
+        <select name="Priority" class="form-select"><option>Ú©Ù…</option><option>Ù…ØªÙˆØ³Ø·</option><option>Ø²ÛŒØ§Ø¯</option><option>Ø¨Ø­Ø±Ø§Ù†ÛŒ</option></select></div>
+    <div class="col-md-6 mb-3"><label class="form-label">Ø¯Ø±Ø®ÙˆØ§Ø³Øªâ€ŒÚ©Ù†Ù†Ø¯Ù‡</label><input name="Requester" class="form-control" /></div></div>
+    <button type="submit" class="btn btn-success"><i class="fas fa-paper-plane"></i> Ø«Ø¨Øª ØªÛŒÚ©Øª</button>
+    <a href="/Ticket" class="btn btn-secondary">Ø§Ù†ØµØ±Ø§Ù</a>
+</form></div></div>

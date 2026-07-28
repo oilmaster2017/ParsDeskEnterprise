@@ -1,0 +1,69 @@
+﻿@model List<Asset>
+@{
+    ViewData["Title"] = "Ù…Ø¯ÛŒØ±ÛŒØª Ø¯Ø§Ø±Ø§ÛŒÛŒâ€ŒÙ‡Ø§";
+}
+<h3 class="mb-4"><i class="fas fa-laptop"></i> Ù…Ø¯ÛŒØ±ÛŒØª Ø¯Ø§Ø±Ø§ÛŒÛŒâ€ŒÙ‡Ø§</h3>
+
+<div class="card shadow mb-4">
+    <div class="card-header">
+        <div class="row">
+            <div class="col-md-6">
+                <form method="get" class="d-flex">
+                    <input type="text" name="search" class="form-control me-2" placeholder="Ø¬Ø³ØªØ¬Ùˆ..." value="@ViewBag.Search" />
+                    <select name="status" class="form-select me-2" style="width:auto">
+                        <option value="Ù‡Ù…Ù‡">Ù‡Ù…Ù‡ ÙˆØ¶Ø¹ÛŒØªâ€ŒÙ‡Ø§</option>
+                        <option value="Ø¯Ø± Ø­Ø§Ù„ Ø§Ø³ØªÙØ§Ø¯Ù‡">Ø¯Ø± Ø­Ø§Ù„ Ø§Ø³ØªÙØ§Ø¯Ù‡</option>
+                        <option value="Ù…ÙˆØ¬ÙˆØ¯">Ù…ÙˆØ¬ÙˆØ¯</option>
+                        <option value="Ø¯Ø± Ø­Ø§Ù„ ØªØ¹Ù…ÛŒØ±">Ø¯Ø± Ø­Ø§Ù„ ØªØ¹Ù…ÛŒØ±</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i></button>
+                </form>
+            </div>
+            <div class="col-md-6 text-start">
+                <a href="/Asset/Create" class="btn btn-success"><i class="fas fa-plus"></i> Ø¯Ø§Ø±Ø§ÛŒÛŒ Ø¬Ø¯ÛŒØ¯</a>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Ø´Ù…Ø§Ø±Ù‡ Ø¯Ø§Ø±Ø§ÛŒÛŒ</th>
+                        <th>Ù†Ø§Ù…</th>
+                        <th>Ø¨Ø±Ù†Ø¯</th>
+                        <th>Ù…Ø¯Ù„</th>
+                        <th>ÙˆØ¶Ø¹ÛŒØª</th>
+                        <th>Ù…Ú©Ø§Ù†</th>
+                        <th>Ú©Ø§Ø±Ø¨Ø±</th>
+                        <th>Ø¹Ù…Ù„ÛŒØ§Øª</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in Model)
+                    {
+                        <tr>
+                            <td><a href="/Asset/Details/@a.Id">@a.AssetNumber</a></td>
+                            <td>@a.Name</td>
+                            <td>@a.Brand</td>
+                            <td>@a.Model</td>
+                            <td>
+                                @if (a.Status == "Ø¯Ø± Ø­Ø§Ù„ Ø§Ø³ØªÙØ§Ø¯Ù‡") { <span class="badge bg-success">@a.Status</span> }
+                                else if (a.Status == "Ù…ÙˆØ¬ÙˆØ¯") { <span class="badge bg-primary">@a.Status</span> }
+                                else if (a.Status == "Ø¯Ø± Ø­Ø§Ù„ ØªØ¹Ù…ÛŒØ±") { <span class="badge bg-warning">@a.Status</span> }
+                                else { <span class="badge bg-secondary">@a.Status</span> }
+                            </td>
+                            <td>@a.Location</td>
+                            <td>@a.AssignedUser</td>
+                            <td>
+                                <a href="/Asset/Edit/@a.Id" class="btn btn-sm btn-warning" title="ÙˆÛŒØ±Ø§ÛŒØ´"><i class="fas fa-edit"></i></a>
+                                <a href="/Asset/Details/@a.Id" class="btn btn-sm btn-info" title="Ø¬Ø²Ø¦ÛŒØ§Øª"><i class="fas fa-eye"></i></a>
+                                <a href="/Asset/Delete/@a.Id" class="btn btn-sm btn-danger" title="Ø­Ø°Ù" onclick="return confirm('Ø¢ÛŒØ§ Ø§Ø² Ø­Ø°Ù Ø§ÛŒÙ† Ø¯Ø§Ø±Ø§ÛŒÛŒ Ù…Ø·Ù…Ø¦Ù† Ù‡Ø³ØªÛŒØ¯ØŸ')"><i class="fas fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

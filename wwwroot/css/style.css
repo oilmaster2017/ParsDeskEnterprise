@@ -1,0 +1,331 @@
+﻿/* ParsDesk Enterprise - Professional RTL Styles */
+* {
+    font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #f4f6f9;
+    padding-top: 56px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+    box-shadow: 0 2px 10px rgba(0,0,0,.1);
+}
+
+.navbar-brand {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 10px;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,.12);
+}
+
+.card-header {
+    background: #f8f9fa;
+    border-bottom: 1px solid #e3e6f0;
+    font-weight: bold;
+    border-radius: 10px 10px 0 0 !important;
+}
+
+/* Dashboard Stats */
+.border-right-primary {
+    border-right: 4px solid #4e73df;
+}
+
+.border-right-success {
+    border-right: 4px solid #1cc88a;
+}
+
+.border-right-warning {
+    border-right: 4px solid #f6c23e;
+}
+
+.border-right-danger {
+    border-right: 4px solid #e74a3b;
+}
+
+.text-gray-300 {
+    color: #dddfeb !important;
+}
+
+.text-gray-800 {
+    color: #5a5c69 !important;
+}
+
+.text-xs {
+    font-size: .7rem;
+}
+
+.font-weight-bold {
+    font-weight: 700 !important;
+}
+
+.text-uppercase {
+    text-transform: uppercase !important;
+}
+
+/* Badges */
+.badge {
+    padding: 5px 10px;
+    font-weight: 500;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+.badge.bg-success {
+    background-color: #1cc88a !important;
+}
+
+.badge.bg-danger {
+    background-color: #e74a3b !important;
+}
+
+.badge.bg-warning {
+    background-color: #f6c23e !important;
+    color: #000;
+}
+
+.badge.bg-info {
+    background-color: #36b9cc !important;
+}
+
+.badge.bg-primary {
+    background-color: #4e73df !important;
+}
+
+.badge.bg-secondary {
+    background-color: #858796 !important;
+}
+
+/* Tables */
+.table {
+    margin-bottom: 0;
+    direction: rtl;
+}
+
+.table th {
+    white-space: nowrap;
+    font-weight: 600;
+    font-size: 13px;
+    text-align: right;
+}
+
+.table td {
+    text-align: right;
+    vertical-align: middle;
+}
+
+.table-dark {
+    background-color: #2c3e50;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f8f9fc;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 5px;
+    padding: 8px 16px;
+    font-weight: 500;
+    transition: all .2s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0,0,0,.1);
+}
+
+.btn-sm {
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+/* Forms */
+.form-control, .form-select {
+    border-radius: 5px;
+    border: 1px solid #d1d3e2;
+    padding: 10px 15px;
+    text-align: right;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #4e73df;
+    box-shadow: 0 0 0 0.2rem rgba(78,115,223,.25);
+}
+
+.form-label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+/* Progress Bars */
+.progress {
+    border-radius: 10px;
+    background-color: #eaecf4;
+}
+
+.progress-bar {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Alerts */
+.alert {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,.05);
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Login Page */
+.login-card {
+    width: 420px;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.3);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-header h3 {
+    color: #333;
+    font-weight: bold;
+}
+
+.login-header p {
+    color: #777;
+}
+
+/* Links */
+a {
+    color: #4e73df;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #2e59d9;
+    text-decoration: underline;
+}
+
+/* Icons */
+.fa-3x {
+    font-size: 2em;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .table-responsive {
+        font-size: 12px;
+    }
+    
+    .card-body {
+        padding: 15px;
+    }
+    
+    .login-card {
+        width: 90%;
+        margin: 20px;
+    }
+    
+    .navbar-brand {
+        font-size: 1rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .navbar, .btn, .no-print {
+        display: none !important;
+    }
+    
+    body {
+        padding-top: 0;
+    }
+    
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Loading Animation */
+.loading {
+    text-align: center;
+    padding: 20px;
+}
+
+/* RTL Specific */
+.me-2 {
+    margin-left: 0.5rem !important;
+    margin-right: 0 !important;
+}
+
+.ms-2 {
+    margin-right: 0.5rem !important;
+    margin-left: 0 !important;
+}
+
+.text-start {
+    text-align: left !important;
+}
+
+/* Status Colors */
+.status-active {
+    color: #1cc88a;
+}
+
+.status-inactive {
+    color: #e74a3b;
+}
+
+.status-maintenance {
+    color: #f6c23e;
+}
